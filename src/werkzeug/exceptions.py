@@ -165,13 +165,12 @@ class HTTPException(Exception):
 
         .. versionchanged:: 3.2
             Returns JSON when the client sends ``Accept: application/json``.
-            HTML output uses properly-quoted attributes for HTML5 compliance.
         """
         if _accepts_json(environ):
             return self.get_json_body(environ, scope)
         return (
             "<!doctype html>\n"
-            '<html lang="en">\n'
+            "<html lang=en>\n"
             f"<title>{self.code} {escape(self.name)}</title>\n"
             "<body>\n"
             f"<h1>{escape(self.name)}</h1>\n"
