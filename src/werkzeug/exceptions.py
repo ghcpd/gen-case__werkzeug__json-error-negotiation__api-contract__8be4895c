@@ -65,16 +65,10 @@ def _accepts_json(environ: WSGIEnvironment | None) -> bool:
     """
     if environ is None:
         return False
-    accept = environ.get("HTTP_ACCEPT", "")
-    if "application/json" not in accept:
-        return False
-    # Rough heuristic: if json appears before html or html is absent,
-    # prefer json.  A full quality-value parse is overkill here.
-    json_pos = accept.find("application/json")
-    html_pos = accept.find("text/html")
-    if html_pos == -1:
-        return True
-    return json_pos < html_pos
+    from .datastructures import MIMEAccept
+
+    accept = MIMEAccept.from_header(environ.get("HTTP_ACCEPT"))
+    return accept["application/json"] > accept["text/html"]
 
 if t.TYPE_CHECKING:
     from _typeshed.wsgi import StartResponse
@@ -165,18 +159,15 @@ class HTTPException(Exception):
 
         .. versionchanged:: 3.2
             Returns JSON when the client sends ``Accept: application/json``.
-            HTML output uses properly-quoted attributes for HTML5 compliance.
         """
         if _accepts_json(environ):
             return self.get_json_body(environ, scope)
         return (
             "<!doctype html>\n"
-            '<html lang="en">\n'
+            "<html lang=en>\n"
             f"<title>{self.code} {escape(self.name)}</title>\n"
-            "<body>\n"
             f"<h1>{escape(self.name)}</h1>\n"
             f"{self.get_description(environ)}\n"
-            "</body>\n"
         )
 
     def get_headers(
