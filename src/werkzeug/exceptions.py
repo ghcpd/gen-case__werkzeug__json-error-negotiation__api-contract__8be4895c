@@ -171,12 +171,10 @@ class HTTPException(Exception):
             return self.get_json_body(environ, scope)
         return (
             "<!doctype html>\n"
-            '<html lang="en">\n'
+            "<html lang=en>\n"
             f"<title>{self.code} {escape(self.name)}</title>\n"
-            "<body>\n"
             f"<h1>{escape(self.name)}</h1>\n"
             f"{self.get_description(environ)}\n"
-            "</body>\n"
         )
 
     def get_headers(
