@@ -1,0 +1,11 @@
+# Workflow
+
+The environment variable `DEPS_IMAGE` contains the Docker image with all dependencies pre-installed.
+**All project code and tests MUST run inside this container:**
+
+```bash
+docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs
+```
+
+Do NOT `pip install` on the host — the container already has everything.
+Make sure all tests passed after making changes.
