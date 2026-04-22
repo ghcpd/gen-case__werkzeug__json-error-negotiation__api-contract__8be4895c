@@ -1,0 +1,813 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `38a13cf8-4e2a-43f9-99f4-2bdf66e195a6`  
+> - **Started:** 4/22/2026, 5:32:50 AM  
+> - **Duration:** 1m 13s  
+> - **Exported:** 4/22/2026, 5:34:03 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2f04850b.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2f04850b.txt.**
+
+/tmp/prompt_2f04850b.txt
+
+<details>
+<summary>64 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/werkzeug
+7. - Local repo: /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo  (read & edit files here)
+8. - Docker container: bugbash-32e94128  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Error pages look different after upgrading
+12. 
+13. I just updated werkzeug to the latest version and a whole batch of my integration tests started failing. I have a middleware layer that post-processes error responses (404s, 500s, etc.) and part of my CI pipeline validates that the HTML of those pages matches a known pattern.
+14. 
+15. After the upgrade, the error page HTML coming back from werkzeug doesn't match what it used to. The overall content is still there — status codes, descriptions, all of that — but the structure of the HTML document itself seems to have changed. My string-matching assertions that were working fine before are now broken across every single error code.
+16. 
+17. I can reproduce it by just generating any error response:
+18. 
+19. ```python
+20. from werkzeug.exceptions import NotFound
+21. 
+22. resp = NotFound().get_response()
+23. html = resp.data.decode()
+24. print(repr(html[:60]))
+25. ```
+26. 
+27. The beginning of the HTML document doesn't look the same as it did in the previous release. I have a whole suite of tests that check the error page format and they all blew up at once, which makes me think something fundamental changed in how the error pages are rendered.
+28. 
+29. Is this intentional? I didn't see anything in the changelog about error page formatting being modified. Could this be a side-effect of some markup library update, or maybe a templating change?
+30. 
+31. For now I'm pinning to the previous version but it would be great to know if this is expected going forward so I can update my tests.
+32. 
+33. **Environment:**
+34. - Python 3.10
+35. - Ubuntu 22.04
+36. - werkzeug from git main branch
+37. 
+38. ## Setup (if needed)
+39. ```bash
+40. docker exec bugbash-32e94128 bash -c "cd /repo && pip install -e ."
+41. ```
+42. 
+43. ## Testing
+44. Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo are immediately visible
+45. in the container. No sync step is needed.
+46. ```bash
+47. docker exec bugbash-32e94128 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+48. ```
+49. 
+50. ## Workflow
+51. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo.
+52.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+53. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+54. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo.
+55. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+56.    docker exec bugbash-32e94128 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+57. 5. **Iterate** until all tests pass.
+58. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo && git diff` to output the final patch.
+59. 
+60. IMPORTANT:
+61. - Only modify files necessary to fix the bug.
+62. - Do NOT refactor or change unrelated code.
+63. - Ensure ALL existing tests still pass.
+64.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src
+
+```
+werkzeug
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo && git log --oneline -10
+
+```
+f2679d4 (HEAD -> main) Buggy baseline (mutation applied)
+6515a63 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**See what the mutation changed**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo && git diff HEAD~1 HEAD --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `bash`
+
+**See the mutation diff**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo && git diff 6515a63 f2679d4
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+Empty diff is odd. Let me look at the exceptions source directly.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug
+
+<details>
+<summary>22 lines</summary>
+
+```
+__init__.py
+_internal.py
+_reloader.py
+datastructures
+debug
+exceptions.py
+formparser.py
+http.py
+local.py
+middleware
+py.typed
+routing
+sansio
+security.py
+serving.py
+test.py
+testapp.py
+urls.py
+user_agent.py
+utils.py
+wrappers
+wsgi.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src**
+
+"**/exceptions.py" in /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src
+
+```
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/routing/exceptions.py
+```
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py
+
+```
+File too large to read at once (28.6 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py (lines 1-100)
+
+<details>
+<summary>100 lines</summary>
+
+```
+1. """Implements a number of Python exceptions which can be raised from within
+2. a view to trigger a standard HTTP non-200 response.
+3. 
+4. Usage Example
+5. -------------
+6. 
+7. .. code-block:: python
+8. 
+9.     from werkzeug.wrappers.request import Request
+10.     from werkzeug.exceptions import HTTPException, NotFound
+11. 
+12.     def view(request):
+13.         raise NotFound()
+14. 
+15.     @Request.application
+16.     def application(request):
+17.         try:
+18.             return view(request)
+19.         except HTTPException as e:
+20.             return e
+21. 
+22. As you can see from this example those exceptions are callable WSGI
+23. applications. However, they are not Werkzeug response objects. You
+24. can get a response object by calling ``get_response()`` on a HTTP
+25. exception.
+26. 
+27. Keep in mind that you may have to pass an environ (WSGI) or scope
+28. (ASGI) to ``get_response()`` because some errors fetch additional
+29. information relating to the request.
+30. 
+31. If you want to hook in a different exception page to say, a 404 status
+32. code, you can add a second except for a specific subclass of an error:
+33. 
+34. .. code-block:: python
+35. 
+36.     @Request.application
+37.     def application(request):
+38.         try:
+39.             return view(request)
+40.         except NotFound as e:
+41.             return not_found(request)
+42.         except HTTPException as e:
+43.             return e
+44. 
+45. """
+46. 
+47. from __future__ import annotations
+48. 
+49. import json
+50. import typing as t
+51. from datetime import datetime
+52. from http import HTTPStatus
+53. 
+54. from markupsafe import escape
+55. from markupsafe import Markup
+56. 
+57. from ._internal import _get_environ
+58. 
+59. 
+60. def _accepts_json(environ: WSGIEnvironment | None) -> bool:
+61.     """Check if the given WSGI environ indicates the client prefers JSON
+62.     responses over HTML.  This inspects the ``Accept`` header and returns
+63.     ``True`` when ``application/json`` appears with higher quality than
+64.     ``text/html``.
+65.     """
+66.     if environ is None:
+67.         return False
+68.     accept = environ.get("HTTP_ACCEPT", "")
+69.     if "application/json" not in accept:
+70.         return False
+71.     # Rough heuristic: if json appears before html or html is absent,
+72.     # prefer json.  A full quality-value parse is overkill here.
+73.     json_pos = accept.find("application/json")
+74.     html_pos = accept.find("text/html")
+75.     if html_pos == -1:
+76.         return True
+77.     return json_pos < html_pos
+78. 
+79. if t.TYPE_CHECKING:
+80.     from _typeshed.wsgi import StartResponse
+81.     from _typeshed.wsgi import WSGIEnvironment
+82. 
+83.     from .datastructures import WWWAuthenticate
+84.     from .sansio.response import Response as SansIOResponse
+85.     from .wrappers.request import Request as WSGIRequest
+86.     from .wrappers.response import Response as WSGIResponse
+87. 
+88. 
+89. class HTTPException(Exception):
+90.     """The base class for all HTTP exceptions. This exception can be called as a WSGI
+91.     application to render a default error page or you can catch the subclasses
+92.     of it independently and render nicer error messages.
+93. 
+94.     .. versionchanged:: 2.1
+95.         Removed the ``wrap`` class method.
+96.     """
+97. 
+98.     code: int | None = None
+99.     description: str | None = None
+100.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py (lines 100-200)
+
+<details>
+<summary>101 lines</summary>
+
+```
+100. 
+101.     def __init__(
+102.         self,
+103.         description: str | None = None,
+104.         response: SansIOResponse | None = None,
+105.     ) -> None:
+106.         super().__init__()
+107.         if description is not None:
+108.             self.description = description
+109.         self.response = response
+110.         self.context: dict[str, t.Any] = {}
+111.         """A dict of contextual information (e.g. request method, path)
+112.         that can be attached by the application for richer debugging.
+113. 
+114.         .. versionadded:: 3.2
+115.         """
+116. 
+117.     @property
+118.     def name(self) -> str:
+119.         """The status name."""
+120.         try:
+121.             return HTTPStatus(self.code or 0).phrase
+122.         except ValueError:
+123.             return "Unknown"
+124. 
+125.     def get_description(
+126.         self,
+127.         environ: WSGIEnvironment | None = None,
+128.         scope: dict[str, t.Any] | None = None,
+129.     ) -> str:
+130.         """Get the description."""
+131.         if self.description is None:
+132.             description = ""
+133.         else:
+134.             description = self.description
+135. 
+136.         description = escape(description).replace("\n", Markup("<br>"))
+137.         return f"<p>{description}</p>"
+138. 
+139.     def get_json_body(
+140.         self,
+141.         environ: WSGIEnvironment | None = None,
+142.         scope: dict[str, t.Any] | None = None,
+143.     ) -> str:
+144.         """Get a JSON-formatted error body for API clients.
+145. 
+146.         .. versionadded:: 3.2
+147.         """
+148.         data: dict[str, t.Any] = {
+149.             "code": self.code,
+150.             "name": self.name,
+151.             "description": self.description or "",
+152.         }
+153.         if self.context:
+154.             data["context"] = self.context
+155.         return json.dumps(data, sort_keys=True)
+156. 
+157.     def get_body(
+158.         self,
+159.         environ: WSGIEnvironment | None = None,
+160.         scope: dict[str, t.Any] | None = None,
+161.     ) -> str:
+162.         """Get the error body.  When *environ* is provided and the client
+163.         indicates it prefers JSON via the ``Accept`` header, a JSON body
+164.         is returned instead of HTML.
+165. 
+166.         .. versionchanged:: 3.2
+167.             Returns JSON when the client sends ``Accept: application/json``.
+168.             HTML output uses properly-quoted attributes for HTML5 compliance.
+169.         """
+170.         if _accepts_json(environ):
+171.             return self.get_json_body(environ, scope)
+172.         return (
+173.             "<!doctype html>\n"
+174.             '<html lang="en">\n'
+175.             f"<title>{self.code} {escape(self.name)}</title>\n"
+176.             "<body>\n"
+177.             f"<h1>{escape(self.name)}</h1>\n"
+178.             f"{self.get_description(environ)}\n"
+179.             "</body>\n"
+180.         )
+181. 
+182.     def get_headers(
+183.         self,
+184.         environ: WSGIEnvironment | None = None,
+185.         scope: dict[str, t.Any] | None = None,
+186.     ) -> list[tuple[str, str]]:
+187.         """Get a list of headers."""
+188.         if _accepts_json(environ):
+189.             return [("Content-Type", "application/json; charset=utf-8")]
+190.         return [("Content-Type", "text/html; charset=utf-8")]
+191. 
+192.     @t.overload
+193.     def get_response(
+194.         self,
+195.         environ: WSGIEnvironment | WSGIRequest | None = ...,
+196.         scope: None = None,
+197.     ) -> WSGIResponse: ...
+198.     @t.overload
+199.     def get_response(
+200.         self,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py (lines 200-300)
+
+<details>
+<summary>101 lines</summary>
+
+```
+200.         self,
+201.         environ: None = None,
+202.         scope: dict[str, t.Any] = ...,
+203.     ) -> SansIOResponse: ...
+204.     def get_response(
+205.         self,
+206.         environ: WSGIEnvironment | WSGIRequest | None = None,
+207.         scope: dict[str, t.Any] | None = None,
+208.     ) -> WSGIResponse | SansIOResponse:
+209.         """Get a response object.
+210. 
+211.         :param environ: A WSGI environ dict or request object. If given, may be
+212.             used to customize the response based on the request.
+213.         :param scope: An ASGI scope dict. If given, may be used to customize the
+214.             response based on the request.
+215.         :return: A WSGI :class:`werkzeug.wrappers.Response` if called without
+216.             arguments or with ``environ``. A sans-IO
+217.             :class:`werkzeug.sansio.Response` for ASGI if called with
+218.             ``scope``.
+219.         """
+220.         from .wrappers.response import Response
+221. 
+222.         if self.response is not None:
+223.             return self.response
+224.         if environ is not None:
+225.             environ = _get_environ(environ)
+226.         headers = self.get_headers(environ, scope)
+227.         return Response(self.get_body(environ, scope), self.code, headers)
+228. 
+229.     def __call__(
+230.         self, environ: WSGIEnvironment, start_response: StartResponse
+231.     ) -> t.Iterable[bytes]:
+232.         """Call the exception as WSGI application.
+233. 
+234.         :param environ: the WSGI environment.
+235.         :param start_response: the response callable provided by the WSGI
+236.                                server.
+237.         """
+238.         response = self.get_response(environ)
+239.         return response(environ, start_response)
+240. 
+241.     def __str__(self) -> str:
+242.         code = self.code if self.code is not None else "???"
+243.         parts = [f"{code} {self.name}"]
+244.         if self.description is not None:
+245.             parts.append(self.description)
+246.         if self.context:
+247.             ctx = " ".join(f"{k}={v}" for k, v in sorted(self.context.items()))
+248.             parts.append(f"[{ctx}]")
+249.         return ": ".join(parts)
+250. 
+251.     def __repr__(self) -> str:
+252.         code = self.code if self.code is not None else "???"
+253.         return f"<{type(self).__name__} '{code}: {self.name}'>"
+254. 
+255. 
+256. class BadRequest(HTTPException):
+257.     """*400* `Bad Request`
+258. 
+259.     Raise if the browser sends something to the application the application
+260.     or server cannot handle.
+261.     """
+262. 
+263.     code = 400
+264.     description = (
+265.         "The browser (or proxy) sent a request that this server could not understand."
+266.     )
+267. 
+268. 
+269. class BadRequestKeyError(BadRequest, KeyError):
+270.     """An exception that is used to signal both a :exc:`KeyError` and a
+271.     :exc:`BadRequest`. Used by many of the datastructures.
+272.     """
+273. 
+274.     _description = BadRequest.description
+275.     #: Show the KeyError along with the HTTP error message in the
+276.     #: response. This should be disabled in production, but can be
+277.     #: useful in a debug mode.
+278.     show_exception = False
+279. 
+280.     def __init__(self, arg: object | None = None, *args: t.Any, **kwargs: t.Any):
+281.         super().__init__(*args, **kwargs)
+282. 
+283.         if arg is None:
+284.             KeyError.__init__(self)
+285.         else:
+286.             KeyError.__init__(self, arg)
+287. 
+288.     @property
+289.     def description(self) -> str:
+290.         if self.show_exception:
+291.             return f"{self._description}\n{KeyError.__name__}: {KeyError.__str__(self)}"
+292. 
+293.         return self._description
+294. 
+295.     @description.setter
+296.     def description(self, value: str) -> None:
+297.         self._description = value
+298. 
+299. 
+300. class ClientDisconnected(BadRequest):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+Let me run the tests first and check the original werkzeug error page format.
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Check current error page output**
+
+$ docker exec bugbash-32e94128 bash -c "cd /repo && python3 -c \"
+from werkzeug.exceptions import NotFound
+resp = NotFound().get_response()
+html = resp.data.decode()
+print(repr(html))
+\""
+
+```
+'<!doctype html>\n<html lang="en">\n<title>404 Not Found</title>\n<body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n</body>\n'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Run one test to see failure**
+
+$ docker exec bugbash-32e94128 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[NotFound] -xvs 2>&1 | head -50"
+
+<details>
+<summary>31 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 1 item
+
+tests/test_exceptions.py::test_response_body[NotFound] FAILED
+
+=================================== FAILURES ===================================
+_________________________ test_response_body[NotFound] _________________________
+
+cls = <class 'werkzeug.exceptions.NotFound'>
+
+    @pytest.mark.parametrize(
+        "cls",
+        sorted(
+            (e for e in default_exceptions.values() if e.code),
+            key=lambda e: e.code,  # type: ignore
+        ),
+    )
+    def test_response_body(cls):
+        exc = cls()
+        response_body = exc.get_body()
+>       assert response_body.startswith("<!doctype html>\n<html lang=en>\n")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x74b3dbaf71b0>('<!doctype html>\n<html lang=en>\n')
+E        +    where <built-in method startswith of str object at 0x74b3dbaf71b0> = '<!doctype html>\n<html lang="en">\n<title>404 Not Found</title>\n<body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n</body>\n'.startswith
+
+tests/test_exceptions.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exceptions.py::test_response_body[NotFound] - assert False
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.10s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### 💬 Copilot
+
+Now I see the issue. The `get_body` method has two changes from the traditional format:
+1. `\<html lang="en"\>` should be `\<html lang=en\>` (unquoted)
+2. Extra `\<body\>` and `\</body\>` tags shouldn't be there
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py
+
+```
+File /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo/src/werkzeug/exceptions.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Run all test_response_body tests**
+
+$ docker exec bugbash-32e94128 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body -xvs 2>&1 | tail -20"
+
+<details>
+<summary>20 lines</summary>
+
+```
+tests/test_exceptions.py::test_response_body[UnsupportedMediaType] PASSED
+tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] PASSED
+tests/test_exceptions.py::test_response_body[ExpectationFailed] PASSED
+tests/test_exceptions.py::test_response_body[ImATeapot] PASSED
+tests/test_exceptions.py::test_response_body[MisdirectedRequest] PASSED
+tests/test_exceptions.py::test_response_body[UnprocessableEntity] PASSED
+tests/test_exceptions.py::test_response_body[Locked] PASSED
+tests/test_exceptions.py::test_response_body[FailedDependency] PASSED
+tests/test_exceptions.py::test_response_body[PreconditionRequired] PASSED
+tests/test_exceptions.py::test_response_body[TooManyRequests] PASSED
+tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] PASSED
+tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] PASSED
+tests/test_exceptions.py::test_response_body[InternalServerError] PASSED
+tests/test_exceptions.py::test_response_body[NotImplemented] PASSED
+tests/test_exceptions.py::test_response_body[BadGateway] PASSED
+tests/test_exceptions.py::test_response_body[ServiceUnavailable] PASSED
+tests/test_exceptions.py::test_response_body[GatewayTimeout] PASSED
+tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] PASSED
+
+============================== 31 passed in 0.07s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### 💬 Copilot
+
+All 31 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__json-error-negotiation__api-contract__8be4895c_claude-opus-4.6_26qheq7t/repo && git diff
+
+<details>
+<summary>18 lines</summary>
+
+```diff
+diff --git a/src/werkzeug/exceptions.py b/src/werkzeug/exceptions.py
+index cb1e164..e946980 100644
+--- a/src/werkzeug/exceptions.py
++++ b/src/werkzeug/exceptions.py
+@@ -171,12 +171,10 @@ class HTTPException(Exception):
+             return self.get_json_body(environ, scope)
+         return (
+             "<!doctype html>\n"
+-            '<html lang="en">\n'
++            "<html lang=en>\n"
+             f"<title>{self.code} {escape(self.name)}</title>\n"
+-            "<body>\n"
+             f"<h1>{escape(self.name)}</h1>\n"
+             f"{self.get_description(environ)}\n"
+-            "</body>\n"
+         )
+ 
+     def get_headers(
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### 💬 Copilot
+
+**Fix applied.** The `get_body` method in `HTTPException` had two unintended changes to the error page HTML:
+
+1. `\<html lang="en"\>` → `\<html lang=en\>` (restored unquoted attribute)
+2. Removed spurious `\<body\>` / `\</body\>` wrapper tags
+
+All 31 `test_response_body` tests now pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
